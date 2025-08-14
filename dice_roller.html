@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Die Generator</title>
+</head>
+<body>
+  <h1>Roll the Die 🎲</h1>
+  <img id="die" src="die1.png"  width="100">
+  <br><br>
+  <button onclick="rollDie()">Roll</button>
+  <p id="rollCount">You have rolled 0 times.</p>
+
+
+  <script>
+  let count = 0; // Initialize counter
+
+function rollDie() {
+    const randomNumber = Math.floor(Math.random() * 6) + 1;
+
+    const dieImage = document.getElementById("die");
+    dieImage.setAttribute("src", `die${randomNumber}.png`);
+
+    count++;
+    const rollCountText = document.getElementById("rollCount");
+    rollCountText.textContent = `You have rolled ${count} time${count > 1 ? 's' : ''}.`;
+}
+
+
+
+
+  </script>
+
+</body>
+</html>
